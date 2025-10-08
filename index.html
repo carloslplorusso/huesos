@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Articulaciones de los Huesos del Cráneo y la Cara</title>
+<style>
+  :root{
+    --bg:#0f172a; --panel:#111827; --ink:#e5e7eb; --muted:#9ca3af; --accent:#25d1c1; --accent2:#6751cf;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; line-height:1.45}
+  header{padding:20px 16px; text-align:center; background:linear-gradient(135deg,var(--panel),#0b1223)}
+  h1{margin:0; font-size:clamp(1.2rem,2.8vw,1.8rem)}
+  .wrap{max-width:900px; margin:0 auto; padding:18px 14px}
+  .group-title{margin:18px 0 8px; font-weight:700; color:var(--accent)}
+  .list{display:grid; grid-template-columns:1fr; gap:10px}
+  @media(min-width:720px){ .list{grid-template-columns:1fr 1fr} }
+  .card{background:var(--panel); border:1px solid #1f2937; border-radius:14px; overflow:hidden}
+  .card button{width:100%; text-align:left; background:transparent; color:var(--ink); border:0; padding:12px 14px; font-size:1rem; cursor:pointer; display:flex; justify-content:space-between; align-items:center}
+  .card button:focus{outline:2px solid var(--accent)}
+  .chev{transition:transform .2s ease}
+  .content{display:none; padding:0 14px 12px 14px; color:var(--muted)}
+  .content ul{margin:8px 0 0 18px; padding:0}
+  footer{margin:24px 0 12px; text-align:center; color:var(--muted)}
+  .tag{display:inline-block; font-size:.8rem; background:#0b1223; color:#bcd; border:1px solid #213; border-radius:999px; padding:2px 8px; margin-left:8px}
+  .legend{font-size:.9rem; color:#aab; margin-top:6px; line-height:1.4}
+  .legend a{color:var(--accent); text-decoration:none}
+  .legend a:hover{text-decoration:underline}
+  .search{margin:10px 0 20px; display:flex; gap:8px}
+  .search input{flex:1; padding:10px 12px; border-radius:10px; border:1px solid #233049; background:#0b1223; color:var(--ink)}
+  .search input::placeholder{color:#6b7280}
+  .reset{border:1px solid #233049; background:#0b1223; color:var(--ink); padding:10px 12px; border-radius:10px; cursor:pointer}
+  .highlight{color:var(--accent2)}
+</style>
+</head>
+<body>
+  <header>
+    <h1>Huesos del cráneo y de la cara • Articulaciones</h1>
+    <div class="legend">
+      Fuente académica: <span class="highlight">Rouvière &amp; Delmas, Anatomía Humana, Tomo I</span><br>
+      Prof. <strong>Carlos Petit Lorusso</strong> — 
+      <a href="https://www.instagram.com/tipscirubucal/" target="_blank">@tipscirubucal</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="search" role="search">
+      <input id="q" type="search" placeholder="Filtrar por hueso o por huesos con los que articula…" aria-label="Buscar hueso" />
+      <button class="reset" id="clear">Limpiar</button>
+    </div>
+
+    <h2 class="group-title">Neurocráneo</h2>
+    <section id="neuro" class="list" aria-label="Huesos del cráneo"></section>
+
+    <h2 class="group-title">Viscerocráneo (cara)</h2>
+    <section id="viscero" class="list" aria-label="Huesos de la cara"></section>
+
+    <footer>
+      Realizado por: <strong>Carlos Petit Lorusso</strong>. <span class="highlight">@tipscirubucal</span>
+    </footer>
+  </main>
+
+<script>
+const DATA = {
+  neuro: [
+    {nombre:"Frontal (impar)", articula:["Parietal (derecho e izquierdo)","Nasales (2)","Maxilares (2)","Lagrimales (2)","Etmoides","Esfenoides","Cigomáticos (2)"]},
+    {nombre:"Parietales (pares)", articula:["Parietal contralateral (sutura sagital)","Frontal (sutura coronal)","Occipital (sutura lambdoidea)","Temporales (sutura escamosa)","Esfenoides"]},
+    {nombre:"Occipital (impar)", articula:["Parietales (2)","Temporales (2)","Esfenoides","Atlas (C1)"]},
+    {nombre:"Temporales (pares)", articula:["Parietal","Occipital","Esfenoides","Mandíbula (ATM)"]},
+    {nombre:"Esfenoides (impar)", articula:["Frontal","Parietales (2)","Temporales (2)","Occipital","Etmoides","Vómer","Cigomáticos (2)","Palatinos (2)"]},
+    {nombre:"Etmoides (impar)", articula:["Frontal","Esfenoides","Vómer","Nasales (2)","Lagrimales (2)","Maxilares (2)","Palatinos (2)","Cornetes inferiores (2)"]}
+  ],
+  viscero: [
+    {nombre:"Maxilares (pares)", articula:["Frontal","Etmoides","Nasales (2)","Lagrimales (2)","Cigomáticos (2)","Palatinos (2)","Vómer","Cornetes inferiores (2)"]},
+    {nombre:"Cigomáticos (pares)", articula:["Frontal","Esfenoides (ala mayor)","Temporales","Maxilares"]},
+    {nombre:"Nasales (pares)", articula:["Hueso nasal contralateral","Frontal","Etmoides","Maxilares"]},
+    {nombre:"Lagrimales (pares)", articula:["Frontal","Etmoides","Maxilares","Cornete inferior"]},
+    {nombre:"Palatinos (pares)", articula:["Maxilares","Esfenoides","Vómer","Etmoides","Cornetes inferiores","Palatino contralateral"]},
+    {nombre:"Cornetes inferiores (pares)", articula:["Maxilares","Palatinos","Lagrimales","Etmoides"]},
+    {nombre:"Vómer (impar)", articula:["Esfenoides","Etmoides","Maxilares","Palatinos"]},
+    {nombre:"Mandíbula (impar, móvil)", articula:["Temporales (articulación temporomandibular)"]}
+  ]
+};
+
+function makeCard(idPrefix,item,idx){
+  const card=document.createElement('article');
+  card.className='card';
+  const btn=document.createElement('button');
+  btn.setAttribute('aria-expanded','false');
+  btn.id=`${idPrefix}-btn-${idx}`;
+  btn.innerHTML=`<span>${item.nombre}</span><span class="chev" aria-hidden="true">▾</span>`;
+  const div=document.createElement('div');
+  div.className='content';
+  div.id=`${idPrefix}-content-${idx}`;
+  const ul=document.createElement('ul');
+  item.articula.forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li)});
+  div.appendChild(ul);
+  btn.addEventListener('click',()=>{
+    const open=div.style.display==='block';
+    div.style.display=open?'none':'block';
+    btn.setAttribute('aria-expanded',String(!open));
+    btn.querySelector('.chev').style.transform=open?'rotate(0deg)':'rotate(180deg)';
+  });
+  card.appendChild(btn);card.appendChild(div);
+  return card;
+}
+function renderAll(){
+  const neuro=document.getElementById('neuro');
+  const viscero=document.getElementById('viscero');
+  neuro.innerHTML='';viscero.innerHTML='';
+  DATA.neuro.forEach((it,i)=>neuro.appendChild(makeCard('neuro',it,i)));
+  DATA.viscero.forEach((it,i)=>viscero.appendChild(makeCard('viscero',it,i)));
+}
+renderAll();
+
+const q=document.getElementById('q');
+const clearBtn=document.getElementById('clear');
+function normalize(s){return s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');}
+function filter(){
+  const term=normalize(q.value.trim());
+  const sections=[['neuro',DATA.neuro],['viscero',DATA.viscero]];
+  sections.forEach(([id,items])=>{
+    const sec=document.getElementById(id);
+    [...sec.children].forEach((card,idx)=>{
+      const name=normalize(items[idx].nombre);
+      const arts=normalize(items[idx].articula.join(' '));
+      const hit=term===''||name.includes(term)||arts.includes(term);
+      card.style.display=hit?'':'none';
+    });
+  });
+}
+q.addEventListener('input',filter);
+clearBtn.addEventListener('click',()=>{q.value='';filter();q.focus();});
+</script>
+</body>
+</html>
